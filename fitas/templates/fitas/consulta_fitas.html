@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Fitas{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Lista de Fitas</h1>
+
+<ul>
+    {% for fita in fitas %}
+        <li>{{ fita.get_titulo }} – {{ fita.get_created_at }}</li>
+    {% empty %}
+        <p>Nenhuma fita cadastrada.</p>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'fitas:criar' %}" class="btn btn-primary mt-3">Nova Fita</a>
+{% endblock %}
